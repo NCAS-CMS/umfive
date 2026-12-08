@@ -13,3 +13,7 @@ dependencies:
   - pytest >=8
   - pytest-xdist
   - xnetcdf
+  # documentation dependencies
+  - autodocsumm
+  - sphinx
+  - furo
