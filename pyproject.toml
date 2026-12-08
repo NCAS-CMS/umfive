@@ -35,6 +35,11 @@ test = [
 	"pytest-cov>=5",
         "pytest-xdist",
 ]
+docs = [
+    "autodocsumm",
+    "sphinx",
+    "furo",
+]
 
 [project.scripts]
 umdump = "umfive.umdump:main"
