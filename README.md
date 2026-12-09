@@ -1,71 +1,94 @@
 # umfive
 
-`umfive` is a Python open source library for representing [UK Met
-Office PP and UM fields file datasets](https://artefacts.ceda.ac.uk/badc_datadocs/um/umdp_F3-UMDPF3.pdf)
-with [CF-netCDF](https://cfconventions.org/)-like structures that
-follow the API of [pyfive](https://pyfive.readthedocs.io), an HDF5
-reader.
+## [Read the documentation](https://umfive.readthedocs.io)
 
-### [Read the `umfive` documentation](https://umfive.readthedocs.io)
+`umfive` is a Python open source library for representing UK Met
+Office PP, UM fields file, and UM dump datasets with CF-netCDF-like
+structures that follow the API of
+[pyfive](https://pyfive.readthedocs.io), an HDF5 reader.
 
-This is NOT an alternative to pyfive, it is a package which makes pp and fields files
-look like and taste ("quack like") chunked HDF5 files written by a NetCDF library.
+The contents of a PP, UM fields file, or UM dump dataset are mapped to
+a `umfive.File` object that follows the CF conventions in that it
+contains data variables (`umfive.DataVariable` objects); dimensions
+and coordinate variables (`umfive.DimensionScale` objects); and
+auxiliary coordinate, domain ancillary, bounds, and grid mapping
+variables (`umfive.Variable` objects).
 
-## API Contract (umfive vs pyfive)
+32-bit and 64-bit PP, UM fields file, and UM dump datasets of any
+endian-ness can be read.
 
-`umfive` is designed to be **pyfive-compatible** as far as likely users of pyfive
-would need such compatability. That is, it produces a chunk index (for kerchunk)
-if you really want that, and it supports all the information needed by CF/CFDM
-workflows to make pp-data as CF-compliant as possible.
+2-d "slices" defined by a single lookup headers are always combined,
+where possible, into fields with:
 
+- **3-d data** (such as (time, latitude, longitude) dimensions)
+- **4-d data** (such as (time, height, latitude, longitude) or (time,
+  pseudolevel, latitude, longitude) dimensions)
+- **5-d data** (such as (time, height, pseudolevel, latitude,
+  longitude) dimensions)
 
-For the canonical pyfive interface, see the pyfive docs:
+## A simple example
 
-- https://pyfive.readthedocs.io/
+The dataset
+[test.pp](https://raw.githubusercontent.com/NCAS-CMS/umfive/main/tests/data/test.pp)
+contains 15 lookup headers, for 3 different times and 5 different
+heights, of the same physical variable. This is read with `umfive` as
+a single data variable with 9 supporting metadata variables.
 
-### What maps directly to pyfive
+```python
+>>> import umfive
+>>> um = umfive.File('test.pp')  # Open the dataset
+>>> print(um)  # Inspect the dataset contents
+test.pp: <umfive.File: 1 data variable, 9 metadata variables>
+    Data variables:
+        UM_m01s15i201_vn405: <umfive.DataVariable: UM_m01s15i201_vn405, shape=(3, 5, 110, 106), dimensions=(time, air_pressure, grid_latitude, grid_longitude)>
+    Metadata variables:
+        time: <umfive.DimensionScale: time, shape=(3,)>
+        bounds2: <umfive.DimensionScale: bounds2, size=2>
+        time_bounds: <umfive.Variable: time_bounds, shape=(3, 2), dimensions=(time, bounds2)>
+        air_pressure: <umfive.DimensionScale: air_pressure, shape=(5,)>
+        grid_latitude: <umfive.DimensionScale: grid_latitude, shape=(110,)>
+        grid_latitude_bounds: <umfive.Variable: grid_latitude_bounds, shape=(110, 2), dimensions=(grid_latitude, bounds2)>
+        grid_longitude: <umfive.DimensionScale: grid_longitude, shape=(106,)>
+        grid_longitude_bounds: <umfive.Variable: grid_longitude_bounds, shape=(106, 2), dimensions=(grid_longitude, bounds2)>
+        rotated_latitude_longitude: <umfive.Variable: rotated_latitude_longitude, shape=(), dimensions=()>
+>>> um['UM_m01s15i201_vn405'].attrs  # Get a variable's attributes
+{'DIMENSION_LIST': (('time',),
+                    ('air_pressure',),
+                    ('grid_latitude',),
+                    ('grid_longitude',)),
+ '_FillValue': np.float32(-1.0737418e+09),
+ 'cell_methods': 'time: mean',
+ 'coordinates': 'time air_pressure grid_latitude grid_longitude',
+ 'grid_mapping': 'rotated_latitude_longitude',
+ 'lbcode': '101',
+ 'lbpack': '0',
+ 'lbproc': '128',
+ 'lbtim': '121',
+ 'lbvc': '8',
+ 'long_name': 'U COMPNT OF WIND ON PRESSURE LEVELS',
+ 'missing_value': np.float32(-1.0737418e+09),
+ 'runid': 'aaacf',
+ 'source': 'UM',
+ 'standard_name': 'eastward_wind',
+ 'stash_code': '15201',
+ 'submodel': '1',
+ 'um_identity': 'UM_m01s15i201_vn405',
+ 'um_stash_source': 'm01s15i201',
+ 'um_version': '4.5',
+ 'units': 'm s-1'}
+>>> um['time'][...]  # Get a variable's data array
+array([ 510.,  870., 1230.])
+```
 
-- `umfive.File` is registered as a `umfive.File` virtual type (when `umfive` is installed).
-- `umfive.Variable` is registered as a `umfive.Dataset` virtual type.
-- File/root-level members expected by pyfive-style callers are present:
-	- `attrs`, `groups`, `variables`, `dimensions`, `name`, `path`, `parent`
-- Mapping-style access works:
-	- `f["var"]`, iteration over variables, `items()`, `len(f)`
-- Dataset-like variable members needed by downstream consumers are present:
-	- `shape`, `dtype`, `ndim`, `size`, `attrs`, `chunks`/`chunk_shape`, `file`, `parent`
-	- slicing/indexing via `__getitem__` (for example `f["var"][:]`)
-	- `read_direct`, `astype(...)`, `iter_chunks(...)`
+See the
+[documentation](https://umfive.readthedocs.io/en/latest/quickstart.html)
+for more information and examples.
 
-Like `pyfive`, `umfive` is read-only:
+## Practical expectation
 
-	- `File(..., mode="r")` is supported; write/update modes are not.
-
-### Important differences from pyfive
-
-
-- No nested groups in PP/Fields model:
-	- `f["group/var"]` is not supported.
-	- `groups` exists for compatibility but is empty for current PP/Fields inputs.
-- `get_lazy_view(...)` fallback behavior:
-	- `pyfive`-style API entry exists, but returns the normal variable view with an info log.
-- Some Dataset properties are intentionally placeholders (`None`) because they are
-	not meaningful for PP/Fields records:
-	- `compression`, `compression_opts`, `shuffle`, `fletcher32`, `maxshape`,
-		`fillvalue`, `dims`, `scaleoffset`.
-- Compatibility metadata is synthesized for CF/cfdm bridging:
-	- dimension-scale datasets and `DIMENSION_LIST` are created where needed.
-	- rotated-grid helper variables (for example `latitude`, `longitude`,
-		`rotated_latitude_longitude`) may be exposed when implied by UM headers.
-- umfive-specific extension API:
-	- `File.set_parallelism(thread_count=..., cat_range_allowed=...)`
-		is provided by `umfive` and is not part of `pyfive`.
-
-
-### Practical expectation
-
-If your code treats `umfive.File` as  a `pyfive`-like read object,
-common analysis workflows should work, including chunk-level access (PP records
-are treated as chunks).  
+If your code treats `umfive.File` as a `pyfive.File` object, common
+analysis workflows should work, including chunk-level access (UM
+records are treated as chunks).
 
 ## Authorship
 
