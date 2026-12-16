@@ -106,8 +106,6 @@ class File(Mapping):
     type-checking using ``isinstance(file_instance, pyfive.File)``
     will evaluate to `True`.
 
-    :Initialisation:
-
     :Parameters:
 
         filename:
@@ -609,7 +607,7 @@ class File(Mapping):
             raise TypeError("path must be a string")
 
         key = path
-        if key == ".":
+        if key in ("", ".", "/", "./"):
             return self
 
         if key.startswith("./"):
@@ -620,16 +618,13 @@ class File(Mapping):
         if key.endswith("/"):
             key = key[:-1]
 
-        if not key:
-            return self
-
-        if "/" in key:
+        if not key or "/" in key:
             raise KeyError(f"Nested paths are not supported: {path!r}")
 
         try:
             return self.variables[key]
         except KeyError:
-            raise KeyError(f"{path!r} not found")
+            raise KeyError(f"{path!r} not found") from None
 
     def __iter__(self):
         """Return an iterator over the variable mapping keys."""
@@ -1037,8 +1032,6 @@ class DataVariableMetadata:
     ``DIMENSION_LIST`` attributes may be used to create a
     `DataVariable` instance.
 
-    :Initialisation:
-
     :Parameters:
 
         data_variable_meta: `dict`
@@ -1106,7 +1099,6 @@ class DataVariableMetadata:
         LBVC = int_hdr[INDEX_LBVC]
         LBLEV = int_hdr[INDEX_LBLEV]
         stash = int_hdr[INDEX_LBUSER4]
-        LBUSER5 = int_hdr[INDEX_LBUSER5]
         submodel = int_hdr[INDEX_LBUSER7]
         BPLAT = real_hdr[INDEX_BPLAT]
         BPLON = real_hdr[INDEX_BPLON]
@@ -2428,8 +2420,6 @@ class DataVariableMetadata:
             ac.attrs["bounds"] = bounds_ncvar
 
             self._cache[key] = aux_ncvar
-
-        self._axis["r"] = aux_ncvar
 
         self.add_to_coordinates(aux_ncvar)
         return aux_ncvar

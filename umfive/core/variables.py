@@ -271,7 +271,8 @@ def _split_on_duplicate_tzp_triples_and_extra_data(recs):
     Split a grouped variable when (t,z,p) coordinates are duplicated.
 
     This mirrors the key behaviour of the legacy disambiguation index
-    in process_vars.c for non-regular z/t record layouts.
+    in process_vars.c for non-regular z/t record layouts (which
+    ignored pseudo levels).
 
     Also split when extra data differs, after splitting duplicate
     (t,z,p) coordinates.
@@ -315,7 +316,7 @@ def _split_groups_by_extra_data(recs_tzp):
 
     :Returns:
 
-        `dict`
+        `list`
             The new groups taking extra data into account.
 
     """
@@ -482,10 +483,6 @@ def build_data_variable_index(records, reader, parallelism):
 
     variable_index = []
 
-    # Assign a unique integer code to each data variable. This is used
-    # as the key in the 'variable_index' dictionary.
-    int_code = 0
-
     for recs in grouped.values():
         for recs_split in _split_on_duplicate_tzp_triples_and_extra_data(recs):
             first = recs_split[0]
@@ -531,7 +528,7 @@ def build_data_variable_index(records, reader, parallelism):
 
             if has_z_axis:
                 z_levels = sorted(
-                    {_z_key(r) for r in recs_split}, reverse=bool(reverse)
+                    {_z_key(r) for r in recs_split}, reverse=reverse
                 )
                 z_index = {k: i for i, k in enumerate(z_levels)}
             else:
@@ -571,7 +568,7 @@ def build_data_variable_index(records, reader, parallelism):
             if len(recs_split) != n_expected:
                 lbuser4 = int(first.int_hdr[INDEX_LBUSER4])
                 logger.warning(
-                    "WARNING: Skipping data variable with STASH item "
+                    "Skipping data variable with STASH item "
                     f"code LBUSER4={lbuser4}: its {len(recs_split)} "
                     "lookup headers do not fill the "
                     f"{' x '.join(map(str, lead_shape))} "
@@ -730,7 +727,5 @@ def build_data_variable_index(records, reader, parallelism):
                     "data_loader_options": parallelism.copy(),
                 }
             )
-
-            int_code += 1
 
     return variable_index

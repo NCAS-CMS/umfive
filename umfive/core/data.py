@@ -9,7 +9,7 @@ from .interpret import get_extra_data_length, get_num_data_words, get_type
 def _dtype_for_record(rec):
     """The datatype of the data array.
 
-    :Parameter:
+    :Parameters:
 
         rec: `RecordInfo`
             The record for the data array.
@@ -31,7 +31,7 @@ def _dtype_for_record(rec):
 def _unpack_cray32(raw, nwords, byte_order, word_size):
     """Unpack cray32 data.
 
-    :Parameter:
+    :Parameters:
 
         raw: `bytes`
             The raw bytes of the packed data.

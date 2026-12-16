@@ -72,7 +72,7 @@ class ChunkReadMixin:
     def _decode_chunk_buffer(self, raw, rec, chunk_shape, mask=None):
         """Apply the filter pipeline (if any).
 
-        :Parameter:
+        :Parameters:
 
             raw: `bytes`
                 The raw bytes of the packed data.

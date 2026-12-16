@@ -6,7 +6,7 @@ from ..constants import N_HDR, N_INT_HDR, N_REAL_HDR
 def endian_prefix(byte_order):
     """Return the '>' or '<' prefix for the byte_order.
 
-    :Parameter:
+    :Parameters:
 
         byte_order: `str`
             The word byte order (``'little'`` or ``'big'``).
@@ -28,7 +28,7 @@ def endian_prefix(byte_order):
 def _int_dtype(word_size, byte_order):
     """Return an integer real numpy.dtype`.
 
-    :Parameter:
+    :Parameters:
 
         word_size: `int`
             The word size (``4`` or ``8``).
@@ -54,7 +54,7 @@ def _int_dtype(word_size, byte_order):
 def _real_dtype(word_size, byte_order):
     """Return a real numpy.dtype`.
 
-    :Parameter:
+    :Parameters:
 
         word_size: `int`
             The word size (``4`` or ``8``).
@@ -80,7 +80,7 @@ def _real_dtype(word_size, byte_order):
 def decode_header_from_bytes(header_bytes, word_size, byte_order):
     """Decode lookup header bytes into `numpy` arrays.
 
-    :Parameter:
+    :Parameters:
 
         header_bytes: `bytes`
             The raw bytes of the lookup header.
