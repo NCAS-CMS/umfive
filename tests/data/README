@@ -1,4 +1,9 @@
-To generate the dump outputs:
+The synthetic fieldsfile.ff covers seven variable shapes with two times,
+two horizontal grids (3 x 4 and 2 x 4), and either no vertical axis or
+1, 4, 11 or 15 levels. Tests read the file directly.
+
+To regenerate the synthetic file and all dump outputs:
 
 $ cd ../..
+$ python generate_synthetic_files.py
 $ python generate_dump_outputs.py

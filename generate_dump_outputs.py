@@ -5,7 +5,7 @@ import umfive
 directory = "tests/data"
 
 dataset_suffix = {
-    "cl_umfile": "",
+    "fieldsfile": ".ff",
     "test": ".pp",
     "extra_data": ".pp",
     "umfile": ".pp",
