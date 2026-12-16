@@ -1,4 +1,4 @@
-tests/data/run_length_encoded.pp: <umfive.File: 3 data variables, 6 metadata variables>
+run_length_encoded.pp: <umfive.File: 3 data variables, 6 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:

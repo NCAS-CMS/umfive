@@ -1,8 +1,6 @@
-"""Generate the dump outputs in tests/data."""
+"""Generate the dump outputs from test files."""
 
 import umfive
-
-directory = "tests/data"
 
 dataset_suffix = {
     "fieldsfile": ".ff",
@@ -15,8 +13,8 @@ dataset_suffix = {
 }
 
 for dataset, suffix in dataset_suffix.items():
-    infile = f"{directory}/{dataset}{suffix}"
-    outfile = f"{directory}/{dataset}_dump.txt"
+    infile = f"{dataset}{suffix}"
+    outfile = f"{dataset}_dump.txt"
     print("Generating", outfile, "from", infile)
     u = umfive.File(infile)
     dump = u.dump(display=False, data=True)

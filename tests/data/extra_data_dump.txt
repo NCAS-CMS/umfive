@@ -1,4 +1,4 @@
-tests/data/extra_data.pp: <umfive.File: 1 data variable, 10 metadata variables>
+extra_data.pp: <umfive.File: 1 data variable, 10 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:

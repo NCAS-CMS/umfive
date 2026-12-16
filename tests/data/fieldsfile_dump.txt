@@ -1,4 +1,4 @@
-tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
+fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:
@@ -639,25 +639,25 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 standard_name: 'atmosphere_hybrid_sigma_pressure_coordinate'
                 units: '1'
             Data float64:
-                [0.9545454545454546 , 0.8636363636363636 , 0.7727272727272727 , 0.6818181818181818 , 0.5909090909090909 ,
-                 0.5                , 0.4090909090909091 , 0.3181818181818182 , 0.22727272727272727, 0.13636363636363635,
-                 0.04545454545454546]
+                [0.9874811603408234 , 0.9373213511026532 , 0.844573424532196  , 0.7191882480208032 , 0.5789913200763007 ,
+                 0.4386676226990751 , 0.3190654582809884 , 0.23177626004747673, 0.15907996257993648, 0.09110678558462357,
+                 0.02916143933765203]
         atmosphere_hybrid_sigma_pressure_coordinate_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',), ('bounds2',))
                 formula_terms: 'a: atmosphere_hybrid_sigma_pressure_coordinate_ak_bounds b: atmosphere_hybrid_sigma_pressure_coordinate_bk_bounds'
             Data float64:
-                [[1.                 , 0.9090909090909092 ],
-                 [0.9090909090909091 , 0.8181818181818182 ],
-                 [0.8181818181818181 , 0.7272727272727273 ],
-                 [0.7272727272727272 , 0.6363636363636364 ],
-                 [0.6363636363636364 , 0.5454545454545455 ],
-                 [0.5454545454545454 , 0.45454545454545453],
-                 [0.4545454545454546 , 0.36363636363636365],
-                 [0.36363636363636365, 0.2727272727272727 ],
-                 [0.2727272727272727 , 0.18181818181818182],
-                 [0.18181818181818182, 0.0909090909090909 ],
-                 [0.09090909090909091, 0.                 ]]
+                [[1.                 , 0.975              ],
+                 [0.975              , 0.9                ],
+                 [0.9                , 0.79               ],
+                 [0.79               , 0.65               ],
+                 [0.65               , 0.51               ],
+                 [0.51               , 0.37               ],
+                 [0.37               , 0.27               ],
+                 [0.27               , 0.195              ],
+                 [0.195              , 0.12499999999999999],
+                 [0.12499999999999999, 0.06               ],
+                 [0.06               , 0.005              ]]
         atmosphere_hybrid_sigma_pressure_coordinate_ak: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_ak, shape=(11,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',),)
@@ -665,22 +665,23 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 long_name: 'atmosphere_hybrid_sigma_pressure_coordinate_ak'
                 units: 'Pa'
             Data float64:
-                [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
+                [    0.             ,     0.             ,     0.             ,  1389.6335557561365,  5711.497311965761 , 11313.808408853169 , 14707.320893775726 , 14930.42529896482  ,
+                 12802.651200241613 ,  8517.142646948605 ,  2916.1439337652027]
         atmosphere_hybrid_sigma_pressure_coordinate_ak_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_ak_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',), ('bounds2',))
             Data float64:
-                [[0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.]]
+                [[    0.            ,     0.            ],
+                 [    0.            ,     0.            ],
+                 [    0.            ,     0.            ],
+                 [    0.            ,  2747.406925661348],
+                 [ 2747.406925661348,  8591.37775469967 ],
+                 [ 8591.37775469967 , 13934.537565196386],
+                 [13934.537565196386, 15451.74632471075 ],
+                 [15451.74632471075 , 14428.845975882807],
+                 [14428.845975882807, 11259.761462866665],
+                 [11259.761462866665,  6000.            ],
+                 [ 6000.            ,   500.            ]]
         atmosphere_hybrid_sigma_pressure_coordinate_bk: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_bk, shape=(11,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',),)
@@ -688,23 +689,23 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 long_name: 'atmosphere_hybrid_sigma_pressure_coordinate_bk'
                 units: '1'
             Data float64:
-                [0.9545454545454546 , 0.8636363636363636 , 0.7727272727272727 , 0.6818181818181818 , 0.5909090909090909 , 0.5                , 0.4090909090909091 , 0.3181818181818182 ,
-                 0.22727272727272727, 0.13636363636363635, 0.04545454545454546]
+                [0.9874811603408234 , 0.9373213511026532 , 0.844573424532196  , 0.7052919124632419 , 0.5218763469566431 , 0.32552953861054346, 0.17199224934323115, 0.08247200705782853,
+                 0.03105345057752035, 0.00593535911513751, 0.                 ]
         atmosphere_hybrid_sigma_pressure_coordinate_bk_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_bk_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',), ('bounds2',))
             Data float64:
-                [[1.                 , 0.9090909090909092 ],
-                 [0.9090909090909091 , 0.8181818181818182 ],
-                 [0.8181818181818181 , 0.7272727272727273 ],
-                 [0.7272727272727272 , 0.6363636363636364 ],
-                 [0.6363636363636364 , 0.5454545454545455 ],
-                 [0.5454545454545454 , 0.45454545454545453],
-                 [0.4545454545454546 , 0.36363636363636365],
-                 [0.36363636363636365, 0.2727272727272727 ],
-                 [0.2727272727272727 , 0.18181818181818182],
-                 [0.18181818181818182, 0.0909090909090909 ],
-                 [0.09090909090909091, 0.                 ]]
+                [[1.                 , 0.975              ],
+                 [0.975              , 0.9                ],
+                 [0.9                , 0.79               ],
+                 [0.79               , 0.6225259307433866 ],
+                 [0.6225259307433866 , 0.4240862224530033 ],
+                 [0.4240862224530033 , 0.23065462434803613],
+                 [0.23065462434803613, 0.11548253675289252],
+                 [0.11548253675289252, 0.05071154024117194],
+                 [0.05071154024117194, 0.01240238537133334],
+                 [0.01240238537133334, 0.                 ],
+                 [0.                 , 0.                 ]]
         model_level_number: <umfive.Variable: model_level_number, shape=(11,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate',),)
@@ -761,25 +762,25 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 standard_name: 'atmosphere_hybrid_sigma_pressure_coordinate'
                 units: '1'
             Data float64:
-                [0.9545454545454546 , 0.8636363636363636 , 0.7727272727272727 , 0.6818181818181818 , 0.5909090909090909 ,
-                 0.5                , 0.4090909090909091 , 0.3181818181818182 , 0.22727272727272727, 0.13636363636363635,
-                 0.04545454545454546]
+                [0.9874811603408234 , 0.9373213511026532 , 0.844573424532196  , 0.7191882480208032 , 0.5789913200763007 ,
+                 0.4386676226990751 , 0.3190654582809884 , 0.23177626004747673, 0.15907996257993648, 0.09110678558462357,
+                 0.02916143933765203]
         atmosphere_hybrid_sigma_pressure_coordinate_1_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_1_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_1, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_1',), ('bounds2',))
                 formula_terms: 'a: atmosphere_hybrid_sigma_pressure_coordinate_ak_1_bounds b: atmosphere_hybrid_sigma_pressure_coordinate_bk_1_bounds'
             Data float64:
-                [[1.                 , 0.9090909090909092 ],
-                 [0.9090909090909091 , 0.8181818181818182 ],
-                 [0.8181818181818181 , 0.7272727272727273 ],
-                 [0.7272727272727272 , 0.6363636363636364 ],
-                 [0.6363636363636364 , 0.5454545454545455 ],
-                 [0.5454545454545454 , 0.45454545454545453],
-                 [0.4545454545454546 , 0.36363636363636365],
-                 [0.36363636363636365, 0.2727272727272727 ],
-                 [0.2727272727272727 , 0.18181818181818182],
-                 [0.18181818181818182, 0.0909090909090909 ],
-                 [0.09090909090909091, 0.                 ]]
+                [[1.                 , 0.975              ],
+                 [0.975              , 0.9                ],
+                 [0.9                , 0.79               ],
+                 [0.79               , 0.65               ],
+                 [0.65               , 0.51               ],
+                 [0.51               , 0.37               ],
+                 [0.37               , 0.27               ],
+                 [0.27               , 0.195              ],
+                 [0.195              , 0.12499999999999999],
+                 [0.12499999999999999, 0.06               ],
+                 [0.06               , 0.005              ]]
         atmosphere_hybrid_sigma_pressure_coordinate_ak_1: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_ak_1, shape=(11,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_1)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_1',),)
@@ -787,22 +788,23 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 long_name: 'atmosphere_hybrid_sigma_pressure_coordinate_ak'
                 units: 'Pa'
             Data float64:
-                [0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.]
+                [    0.             ,     0.             ,     0.             ,  1389.6335557561365,  5711.497311965761 , 11313.808408853169 , 14707.320893775726 , 14930.42529896482  ,
+                 12802.651200241613 ,  8517.142646948605 ,  2916.1439337652027]
         atmosphere_hybrid_sigma_pressure_coordinate_ak_1_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_ak_1_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_1, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_1',), ('bounds2',))
             Data float64:
-                [[0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.],
-                 [0., 0.]]
+                [[    0.            ,     0.            ],
+                 [    0.            ,     0.            ],
+                 [    0.            ,     0.            ],
+                 [    0.            ,  2747.406925661348],
+                 [ 2747.406925661348,  8591.37775469967 ],
+                 [ 8591.37775469967 , 13934.537565196386],
+                 [13934.537565196386, 15451.74632471075 ],
+                 [15451.74632471075 , 14428.845975882807],
+                 [14428.845975882807, 11259.761462866665],
+                 [11259.761462866665,  6000.            ],
+                 [ 6000.            ,   500.            ]]
         atmosphere_hybrid_sigma_pressure_coordinate_bk_1: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_bk_1, shape=(11,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_1)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_1',),)
@@ -810,23 +812,23 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 long_name: 'atmosphere_hybrid_sigma_pressure_coordinate_bk'
                 units: '1'
             Data float64:
-                [0.9545454545454546 , 0.8636363636363636 , 0.7727272727272727 , 0.6818181818181818 , 0.5909090909090909 , 0.5                , 0.4090909090909091 , 0.3181818181818182 ,
-                 0.22727272727272727, 0.13636363636363635, 0.04545454545454546]
+                [0.9874811603408234 , 0.9373213511026532 , 0.844573424532196  , 0.7052919124632419 , 0.5218763469566431 , 0.32552953861054346, 0.17199224934323115, 0.08247200705782853,
+                 0.03105345057752035, 0.00593535911513751, 0.                 ]
         atmosphere_hybrid_sigma_pressure_coordinate_bk_1_bounds: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_bk_1_bounds, shape=(11, 2), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_1, bounds2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_1',), ('bounds2',))
             Data float64:
-                [[1.                 , 0.9090909090909092 ],
-                 [0.9090909090909091 , 0.8181818181818182 ],
-                 [0.8181818181818181 , 0.7272727272727273 ],
-                 [0.7272727272727272 , 0.6363636363636364 ],
-                 [0.6363636363636364 , 0.5454545454545455 ],
-                 [0.5454545454545454 , 0.45454545454545453],
-                 [0.4545454545454546 , 0.36363636363636365],
-                 [0.36363636363636365, 0.2727272727272727 ],
-                 [0.2727272727272727 , 0.18181818181818182],
-                 [0.18181818181818182, 0.0909090909090909 ],
-                 [0.09090909090909091, 0.                 ]]
+                [[1.                 , 0.975              ],
+                 [0.975              , 0.9                ],
+                 [0.9                , 0.79               ],
+                 [0.79               , 0.6225259307433866 ],
+                 [0.6225259307433866 , 0.4240862224530033 ],
+                 [0.4240862224530033 , 0.23065462434803613],
+                 [0.23065462434803613, 0.11548253675289252],
+                 [0.11548253675289252, 0.05071154024117194],
+                 [0.05071154024117194, 0.01240238537133334],
+                 [0.01240238537133334, 0.                 ],
+                 [0.                 , 0.                 ]]
         atmosphere_hybrid_sigma_pressure_coordinate_2: <umfive.DimensionScale: atmosphere_hybrid_sigma_pressure_coordinate_2, shape=(1,)>
             Attributes:
                 CLASS: b'DIMENSION_SCALE'
@@ -845,7 +847,7 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_2',), ('bounds2',))
                 formula_terms: 'a: atmosphere_hybrid_sigma_pressure_coordinate_ak_2_bounds b: atmosphere_hybrid_sigma_pressure_coordinate_bk_2_bounds'
             Data float64:
-                [[1.                , 0.9545454545454546]]
+                [[1.                , 0.9874811603408234]]
         atmosphere_hybrid_sigma_pressure_coordinate_ak_2: <umfive.Variable: atmosphere_hybrid_sigma_pressure_coordinate_ak_2, shape=(1,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_2',),)
@@ -871,7 +873,7 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_2',), ('bounds2',))
             Data float64:
-                [[1.                , 0.9545454545454546]]
+                [[1.                , 0.9874811603408234]]
         model_level_number_1: <umfive.Variable: model_level_number_1, shape=(1,), dimensions=(atmosphere_hybrid_sigma_pressure_coordinate_2)>
             Attributes:
                 DIMENSION_LIST: (('atmosphere_hybrid_sigma_pressure_coordinate_2',),)
@@ -900,5 +902,11 @@ tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
                 standard_name: 'air_pressure'
                 units: 'hPa'
             Data float64:
-                [1000.,  950.,  850.,  700.,  600.,  500.,  400.,  300.,
-                  250.,  200.,  150.,  100.,   50.,   30.,   10.]
+                [1000.0000000001     ,  950.0000000001     ,
+                  850.0000000001     ,  700.0000000001     ,
+                  600.0000000001     ,  500.0000000001     ,
+                  400.0000000001     ,  300.0000000001     ,
+                  250.00000000010002 ,  200.00000000010002 ,
+                  150.00000000010002 ,  100.0000000001     ,
+                   50.0000000001     ,   30.000000000100002,
+                   10.0000000001     ]
