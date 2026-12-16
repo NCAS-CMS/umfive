@@ -313,13 +313,13 @@ def main():
                 continue
 
             # Store header
-            if line[0] == '#':
+            if line[0] == "#":
                 if line.startswith("# Latest UM version:"):
                     line = f"# Latest UM version: {new_v_str}"
-                
+
                 header.append(line)
                 continue
-            
+
             parts = line.split("!")
             # Ensure we have exactly 9 columns (0 to 8)
             while len(parts) < 9:
@@ -411,7 +411,7 @@ def main():
     with open(args.output, "w") as f:
         for line in header:
             f.write(f"{line}\n")
-            
+
         for parts in all_entries:
             f.write("!".join(parts) + "\n")
 

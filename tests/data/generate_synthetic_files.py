@@ -26,7 +26,8 @@ FIELDS = {
 
 
 def fieldsfile(path):
-    """Write seven fields on a 3 by 4 grid and a staggered 2 by 4 grid."""
+    """Write seven fields on a 3 by 4 grid and a staggered 2 by 4
+    grid."""
     cols = 4
     with VERTICAL_LOOKUP.open(encoding="utf-8", newline="") as f:
         levels = [

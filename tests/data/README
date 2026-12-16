@@ -9,4 +9,4 @@ To regenerate the synthetic file and all dump outputs, run from the
 repository root. The original cl_umfile is not needed:
 
 $ python generate_synthetic_files.py
-$ python generate_dump_outputs.py
+$ cd ../../; python generate_dump_outputs.py

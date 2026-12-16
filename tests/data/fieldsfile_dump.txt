@@ -1,4 +1,4 @@
-fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
+tests/data/fieldsfile.ff: <umfive.File: 7 data variables, 32 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:

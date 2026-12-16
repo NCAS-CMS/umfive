@@ -1,4 +1,4 @@
-hybrid_height.pp: <umfive.File: 1 data variable, 13 metadata variables>
+tests/data/hybrid_height.pp: <umfive.File: 1 data variable, 13 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:

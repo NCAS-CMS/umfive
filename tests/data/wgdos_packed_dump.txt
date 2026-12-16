@@ -1,4 +1,4 @@
-wgdos_packed.pp: <umfive.File: 1 data variable, 7 metadata variables>
+tests/data/wgdos_packed.pp: <umfive.File: 1 data variable, 7 metadata variables>
     Attributes:
         Conventions: 'CF-1.13'
     Data variables:
