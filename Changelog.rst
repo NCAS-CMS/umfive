@@ -1,7 +1,7 @@
 Version 0.6.0
 -------------
 
-**not yet released**
+**2026-12-17**
 
 * Better support for pseudolevels
   (https://github.com/NCAS-CMS/umfive/issues/71)
