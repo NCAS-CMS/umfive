@@ -711,11 +711,11 @@
 1!1202!NET DOWN SW FLUX: SOLID SURF: ALL TS!!!407!!!
 1!1202!NET DOWN SURFACE SW FLUX : CORRECTED!!704!!!!
 1!1203!NET DOWN SW RAD FLUX: OPEN SEA      !W m-2!!407!surface_net_downward_shortwave_flux!where_open_sea!
-1!1203!NET DOWN SW RAD FLUX: OPEN SEA      !!501!502!!!
+1!1203!NET DOWN SW RAD FLUX: OPEN SEA      !!501!502!surface_net_downward_shortwave_flux!where_open_sea!
 1!1203!NET DN SW RAD FLUX:OPEN SEA:SEA MEAN!W m-2!503!!surface_net_downward_shortwave_flux!where_open_sea!
-1!1204!NET DOWN SW RAD FLUX:OPEN SEA:BAND 1!!!400.2!!!
-1!1204!NET DOWN SURFACE SW FLUX BELOW 690NM!!401!407!!!
-1!1204!NET DOWN SURFACE SW FLUX BELOW 690NM!!501!!!!
+1!1204!NET DOWN SW RAD FLUX:OPEN SEA:BAND 1!!!400.2!surface_net_downward_shortwave_flux!where_open_sea!
+1!1204!NET DOWN SURFACE SW FLUX BELOW 690NM!!401!407!surface_net_downward_shortwave_flux!below=690nm!
+1!1204!NET DOWN SURFACE SW FLUX BELOW 690NM!!501!!surface_net_downward_shortwave_flux!below=690nm!
 1!1205!SNOW-FREE SURFACE ALBEDO (ANCILLARY)!!!407!!!
 1!1205!OUTGOING SW RAD FLUX (TOA):CORRECTED!W m-2!704!!toa_outgoing_shortwave_flux!!
 1!1206!DEEP SNOW SURFACE ALBEDO (ANCILLARY)!!!407!!!

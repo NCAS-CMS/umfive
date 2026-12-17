@@ -106,8 +106,6 @@ class File(Mapping):
     type-checking using ``isinstance(file_instance, pyfive.File)``
     will evaluate to `True`.
 
-    :Initialisation:
-
     :Parameters:
 
         filename:
@@ -157,17 +155,6 @@ class File(Mapping):
             will still be created that contains the 'a' and 'b'
             formula term values, but without an atmosphere hybrid
             height dimension coordinate construct.
-
-            .. note:: A current limitation is that if pseudolevels and
-                      atmosphere hybrid height coordinates are defined
-                      by same the lookup headers then the height
-                      **can't be determined automatically**. In this
-                      case the height may be found after reading as
-                      the maximum value of the bounds of the domain
-                      ancillary construct containing the 'a' formula
-                      term. The file can then be re-read with this
-                      height as the *height_at_top_of_model*
-                      parameter.
 
         local_os_cache: `bool`, optional
              If True (the default) then use the local operating system
@@ -612,30 +599,32 @@ class File(Mapping):
     def __getitem__(self, path: str):
         """Get a data or metadata variable or the File from its path.
 
-        Paths may start with ``.``, ``/``, or ``./``, and a trailing
-        ``/`` is ignored. A path may be an empty string.
+        A leading ``/`` or ``./``, and a trailing ``/``, are all
+        ignored. A path of ``"."`` or ``""`` returns the File itself.
 
         """
         if not isinstance(path, str):
             raise TypeError("path must be a string")
 
         key = path
-        if key.startswith("."):
-            key = key[1:]
+        if key in ("", ".", "/", "./"):
+            return self
 
-        if key.startswith("/"):
+        if key.startswith("./"):
+            key = key[2:]
+        elif key.startswith("/"):
             key = key[1:]
 
         if key.endswith("/"):
             key = key[:-1]
 
-        if not key:
-            return self
-
-        if "/" in key:
+        if not key or "/" in key:
             raise KeyError(f"Nested paths are not supported: {path!r}")
 
-        return self.variables[key]
+        try:
+            return self.variables[key]
+        except KeyError:
+            raise KeyError(f"{path!r} not found") from None
 
     def __iter__(self):
         """Return an iterator over the variable mapping keys."""
@@ -1043,8 +1032,6 @@ class DataVariableMetadata:
     ``DIMENSION_LIST`` attributes may be used to create a
     `DataVariable` instance.
 
-    :Initialisation:
-
     :Parameters:
 
         data_variable_meta: `dict`
@@ -1112,7 +1099,6 @@ class DataVariableMetadata:
         LBVC = int_hdr[INDEX_LBVC]
         LBLEV = int_hdr[INDEX_LBLEV]
         stash = int_hdr[INDEX_LBUSER4]
-        LBUSER5 = int_hdr[INDEX_LBUSER5]
         submodel = int_hdr[INDEX_LBUSER7]
         BPLAT = real_hdr[INDEX_BPLAT]
         BPLON = real_hdr[INDEX_BPLON]
@@ -1275,33 +1261,25 @@ class DataVariableMetadata:
         self.name = self.add_to_variables(identity, "data_variable")
 
         # ------------------------------------------------------------
-        # Unique headers for the 'T' and 'Z' axes
+        # Unique headers for the 'T', 'Z' and 'P' axes
         # ------------------------------------------------------------
         shape = meta["shape"]
         axis_order = meta["axis_order"]
         has_z_axis = "z" in axis_order
+        has_p_axis = "p" in axis_order
 
-        if has_z_axis:
-            nz = shape[1]
-            t_recs = chunk_records[::nz]
-            z_recs = chunk_records[:nz]
-
-            # The 'Z' headers might be in the wrong order (i.e. not in
-            # the order that we want the coordinate arrays to be), so
-            # let's get them in correct order.
-            z_recs = sorted(z_recs, key=lambda x: x.chunk_coords)
-        else:
-            z_recs = []
-            t_recs = chunk_records
+        # The headers along each of the T, Z and P axes, in the order
+        # that we want the coordinate arrays to be.
+        axis_recs = self._axis_records(chunk_records, axis_order[:-2])
+        t_recs = axis_recs.get("t", [])
+        z_recs = axis_recs.get("z", [])
+        p_recs = axis_recs.get("p", [])
 
         self._z_recs = z_recs
         self._t_recs = t_recs
+        self._p_recs = p_recs
 
         self._axis = {}
-
-        LBUSER5 = rec0.int_hdr[INDEX_LBUSER5]
-
-        self._z_axis = "z"
 
         cf_properties["runid"] = self.runid()
         cf_properties["lbproc"] = str(LBPROC)
@@ -1492,27 +1470,20 @@ class DataVariableMetadata:
             self.grid_mapping()
 
         # --------------------------------------------------------
-        # Create a RADIATION WAVELENGTH dimension coordinate
+        # Create a RADIATION WAVELENGTH auxiliary coordinate
         # --------------------------------------------------------
-        if has_z_axis:
-            try:
-                rwl, rwl_units = self._cf_info["below"]
-            except (KeyError, TypeError):
-                pass
-            else:
-                self.radiation_wavelength_coordinate(rwl, rwl_units)
+        try:
+            rwl, rwl_units = self._cf_info["below"]
+        except (KeyError, TypeError):
+            pass
+        else:
+            self.radiation_wavelength_coordinate(rwl, rwl_units)
 
-                # Set LBUSER5 to zero so that later it is not confused
-                # for a pseudolevel
-                LBUSER5 = 0
-
-        # ------------------------------------------------------------
-        # Create a PSEUDOLEVEL dimension coordinate. This must be done
-        # *after* the possible creation of a radiation wavelength
-        # dimension coordinate.
-        # ------------------------------------------------------------
-        if has_z_axis and LBUSER5 > 0:
-            self.pseudolevel_coordinate(LBUSER5)
+        # --------------------------------------------------------
+        # Create a PSEUDOLEVEL dimension coordinate
+        # --------------------------------------------------------
+        if has_p_axis:
+            self.pseudolevel_coordinate()
 
         # Set the cell_methods attribute
         self.cell_methods()
@@ -1695,19 +1666,6 @@ class DataVariableMetadata:
                 toa_height = z_recs[-1].real_hdr[INDEX_BRSVD1]
                 if toa_height <= 0:
                     toa_height = None
-
-            if toa_height is None:
-                pseudolevels = any(
-                    [rec.int_hdr[INDEX_LBUSER5] for rec in z_recs]
-                )
-                if pseudolevels:
-                    # Pseudolevels and atmosphere hybrid height
-                    # coordinates are both present => can't reliably
-                    # infer height. This is due to a current
-                    # limitation in the C library that means it can
-                    # only create Z-T aggregations, rather than the
-                    # required Z-T-P aggregations.
-                    toa_height = -1
 
             array_a = np.array(array_a)
             bounds0_a = np.array(bounds0_a)
@@ -2123,7 +2081,7 @@ class DataVariableMetadata:
         # ------------------------------------------------------------
         # Vertical cell methods
         # ------------------------------------------------------------
-        if LBPROC == 2048:
+        if LBPROC == 2048 and "z" in self._axis:
             cell_methods.append(f"{self._axis['z']}: mean")
 
         # ------------------------------------------------------------
@@ -2358,7 +2316,42 @@ class DataVariableMetadata:
 
             self.attrs["add_offset"] = add_offset
 
-    def pseudolevel_coordinate(self, LBUSER5):
+    @staticmethod
+    def _axis_records(chunk_records, lead_axes):
+        """Return a representative record for each index of each axis.
+
+        The headers of the records that share an index on an axis
+        agree on that axis's coordinate values, so any one of them
+        will do. This is true even if the grid of records is ragged
+        (i.e. some of the T, Z, P combinations are missing).
+
+        :Parameters:
+
+            chunk_records: sequence of `RecordInfo`
+                The records of a data variable.
+
+            lead_axes: `str`
+                The data variable's axes (e.g. ``"tzp"``), excluding
+                the Y and X axes.
+
+        :Returns:
+
+            `dict`
+                For each axis, a `list` of `RecordInfo` in axis
+                order, with one record per index of the axis.
+
+        """
+        reps = [{} for _ in lead_axes]
+        for rec in chunk_records:
+            for rep, index in zip(reps, rec.chunk_coords):
+                rep.setdefault(index, rec)
+
+        return {
+            axis: [rep[index] for index in sorted(rep)]
+            for axis, rep in zip(lead_axes, reps)
+        }
+
+    def pseudolevel_coordinate(self):
         """Create and return the pseudolevel coordinate.
 
         :Returns:
@@ -2367,12 +2360,7 @@ class DataVariableMetadata:
                 The name of the dimension coordinate variable.
 
         """
-        if len(self._z_recs) == 1:
-            array = (LBUSER5,)
-        else:
-            # 'Z' aggregation has been done along the pseudolevel axis
-            array = tuple(rec.int_hdr[INDEX_LBUSER5] for rec in self._z_recs)
-            self._z_axis = "p"
+        array = tuple(rec.int_hdr[INDEX_LBUSER5] for rec in self._p_recs)
 
         key = ("pseudolevel_coordinate", array)
         dim_ncvar = self._cache.get(key)
@@ -2392,7 +2380,7 @@ class DataVariableMetadata:
 
             self._cache[key] = dim_ncvar
 
-        self._axis["z"] = dim_ncvar
+        self._axis["p"] = dim_ncvar
 
         self.add_to_coordinates(dim_ncvar)
         return dim_ncvar
@@ -2432,8 +2420,6 @@ class DataVariableMetadata:
             ac.attrs["bounds"] = bounds_ncvar
 
             self._cache[key] = aux_ncvar
-
-        self._axis["r"] = aux_ncvar
 
         self.add_to_coordinates(aux_ncvar)
         return aux_ncvar

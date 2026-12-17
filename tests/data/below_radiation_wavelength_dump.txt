@@ -1,0 +1,140 @@
+tests/data/below_radiation_wavelength.pp: <umfive.File: 1 data variable, 10 metadata variables>
+    Attributes:
+        Conventions: 'CF-1.13'
+    Data variables:
+        UM_m01s01i204_vn1308: <umfive.DataVariable: UM_m01s01i204_vn1308, shape=(1, 10, 12), dimensions=(time, grid_latitude, grid_longitude)>
+            Attributes:
+                DIMENSION_LIST: (('time',), ('grid_latitude',), ('grid_longitude',))
+                _FillValue: np.float32(-1.0737418e+09)
+                cell_methods: 'time: mean'
+                coordinates: 'time grid_latitude grid_longitude radiation_wavelength'
+                grid_mapping: 'rotated_latitude_longitude'
+                lbcode: '101'
+                lbpack: '0'
+                lbproc: '128'
+                lbtim: '121'
+                lbvc: '129'
+                long_name: 'NET DOWN SURFACE SW FLUX BELOW 690NM'
+                missing_value: np.float32(-1.0737418e+09)
+                runid: 'aaacf'
+                source: 'UM vn1308'
+                standard_name: 'surface_net_downward_shortwave_flux'
+                stash_code: '1204'
+                submodel: '1'
+                um_identity: 'UM_m01s01i204_vn1308'
+                um_stash_source: 'm01s01i204'
+                um_version: '13.8'
+            Data float32:
+                [[[  0.,   1.,   2.,   3.,   4.,   5.,   6.,   7.,   8.,   9.,  10.,  11.],
+                  [ 12.,  13.,  14.,  15.,  16.,  17.,  18.,  19.,  20.,  21.,  22.,  23.],
+                  [ 24.,  25.,  26.,  27.,  28.,  29.,  30.,  31.,  32.,  33.,  34.,  35.],
+                  [ 36.,  37.,  38.,  39.,  40.,  41.,  42.,  43.,  44.,  45.,  46.,  47.],
+                  [ 48.,  49.,  50.,  51.,  52.,  53.,  54.,  55.,  56.,  57.,  58.,  59.],
+                  [ 60.,  61.,  62.,  63.,  64.,  65.,  66.,  67.,  68.,  69.,  70.,  71.],
+                  [ 72.,  73.,  74.,  75.,  76.,  77.,  78.,  79.,  80.,  81.,  82.,  83.],
+                  [ 84.,  85.,  86.,  87.,  88.,  89.,  90.,  91.,  92.,  93.,  94.,  95.],
+                  [ 96.,  97.,  98.,  99., 100., 101., 102., 103., 104., 105., 106., 107.],
+                  [108., 109., 110., 111., 112., 113., 114., 115., 116., 117., 118., 119.]]]
+    Metadata variables:
+        time: <umfive.DimensionScale: time, shape=(1,)>
+            Attributes:
+                CLASS: b'DIMENSION_SCALE'
+                NAME: b'netCDF dimension coordinate variable'
+                _Netcdf4Dimid: np.int32(0)
+                axis: 'T'
+                bounds: 'time_bounds'
+                calendar: 'gregorian'
+                standard_name: 'time'
+                units: 'days since 1979-1-1'
+            Data float64:
+                [120.5]
+        bounds2: <umfive.DimensionScale: bounds2, size=2>
+            Attributes:
+                CLASS: b'DIMENSION_SCALE'
+                NAME: b'This is a netCDF dimension but not a netCDF variable.'
+                _Netcdf4Dimid: np.int32(1)
+        time_bounds: <umfive.Variable: time_bounds, shape=(1, 2), dimensions=(time, bounds2)>
+            Attributes:
+                DIMENSION_LIST: (('time',), ('bounds2',))
+            Data float64:
+                [[120., 121.]]
+        grid_latitude: <umfive.DimensionScale: grid_latitude, shape=(10,)>
+            Attributes:
+                CLASS: b'DIMENSION_SCALE'
+                NAME: b'netCDF dimension coordinate variable'
+                _Netcdf4Dimid: np.int32(2)
+                axis: 'Y'
+                bounds: 'grid_latitude_bounds'
+                standard_name: 'grid_latitude'
+                units: 'degrees'
+            Data float64:
+                [23.31999969482422 , 22.8799991607666  ,
+                 22.439998626708984, 21.999998092651367,
+                 21.55999755859375 , 21.119997024536133,
+                 20.679996490478516, 20.2399959564209  ,
+                 19.79999542236328 , 19.359994888305664]
+        grid_latitude_bounds: <umfive.Variable: grid_latitude_bounds, shape=(10, 2), dimensions=(grid_latitude, bounds2)>
+            Attributes:
+                DIMENSION_LIST: (('grid_latitude',), ('bounds2',))
+            Data float64:
+                [[23.539999693632126, 23.09999969601631 ],
+                 [23.09999915957451 , 22.659999161958694],
+                 [22.65999862551689 , 22.219998627901077],
+                 [22.219998091459274, 21.77999809384346 ],
+                 [21.779997557401657, 21.339997559785843],
+                 [21.33999702334404 , 20.899997025728226],
+                 [20.899996489286423, 20.45999649167061 ],
+                 [20.459995955228806, 20.01999595761299 ],
+                 [20.01999542117119 , 19.579995423555374],
+                 [19.57999488711357 , 19.139994889497757]]
+        grid_longitude: <umfive.DimensionScale: grid_longitude, shape=(12,)>
+            Attributes:
+                CLASS: b'DIMENSION_SCALE'
+                NAME: b'netCDF dimension coordinate variable'
+                _Netcdf4Dimid: np.int32(3)
+                axis: 'X'
+                bounds: 'grid_longitude_bounds'
+                standard_name: 'grid_longitude'
+                units: 'degrees'
+            Data float64:
+                [339.4599890112877 , 339.8999890089035 , 340.3399890065193 ,
+                 340.77998900413513, 341.21998900175095, 341.65998899936676,
+                 342.0999889969826 , 342.5399889945984 , 342.9799889922142 ,
+                 343.41998898983   , 343.85998898744583, 344.29998898506165]
+        grid_longitude_bounds: <umfive.Variable: grid_longitude_bounds, shape=(12, 2), dimensions=(grid_longitude, bounds2)>
+            Attributes:
+                DIMENSION_LIST: (('grid_longitude',), ('bounds2',))
+            Data float64:
+                [[339.2399890124798 , 339.6799890100956 ],
+                 [339.6799890100956 , 340.1199890077114 ],
+                 [340.1199890077114 , 340.5599890053272 ],
+                 [340.5599890053272 , 340.99998900294304],
+                 [340.99998900294304, 341.43998900055885],
+                 [341.43998900055885, 341.87998899817467],
+                 [341.87998899817467, 342.3199889957905 ],
+                 [342.3199889957905 , 342.7599889934063 ],
+                 [342.7599889934063 , 343.1999889910221 ],
+                 [343.1999889910221 , 343.6399889886379 ],
+                 [343.6399889886379 , 344.07998898625374],
+                 [344.07998898625374, 344.51998898386955]]
+        rotated_latitude_longitude: <umfive.Variable: rotated_latitude_longitude, shape=(), dimensions=()>
+            Attributes:
+                DIMENSION_LIST: ()
+                grid_mapping_name: 'rotated_latitude_longitude'
+                grid_north_pole_latitude: np.float32(38.0)
+                grid_north_pole_longitude: np.float32(190.0)
+            Data bytes8:
+                b''
+        radiation_wavelength: <umfive.Variable: radiation_wavelength, shape=(), dimensions=()>
+            Attributes:
+                DIMENSION_LIST: ()
+                bounds: 'radiation_wavelength_bounds'
+                standard_name: 'radiation_wavelength'
+                units: 'nm'
+            Data float64:
+                690.
+        radiation_wavelength_bounds: <umfive.Variable: radiation_wavelength_bounds, shape=(2,), dimensions=(bounds2)>
+            Attributes:
+                DIMENSION_LIST: (('bounds2',),)
+            Data float64:
+                [  0., 690.]

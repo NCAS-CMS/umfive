@@ -5,8 +5,6 @@ from .mock_filesystem import MockFilesystem
 class FileObjReader(ByteReader):
     """ByteReader adapter for seekable/readable file-like objects.
 
-    **Initialisation**
-
     :Parameters:
 
         fileobj:

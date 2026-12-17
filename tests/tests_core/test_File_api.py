@@ -134,12 +134,24 @@ def test_File__getitem__():
     name = tuple(f.data_variables)[0]
     var = f[name]
     assert f[name] is var
-    assert f[f".{name}"] is var
+    assert f[f"/{name}"] is var
     assert f[f"./{name}"] is var
     assert f[f"{name}/"] is var
+    assert f[f"/{name}/"] is var
     assert f[f"./{name}/"] is var
 
-    for n in ("____bad_name", f"{name}//", f"{name}/other", f"{name}/other/"):
+    for n in ("", ".", "/", "./"):
+        assert f[n] is f
+
+    for n in (
+        "____bad_name",
+        f".{name}",
+        "//",
+        ".//",
+        f"{name}//",
+        f"{name}/other",
+        f"{name}/other/",
+    ):
         with pytest.raises(KeyError):
             f[n]
 

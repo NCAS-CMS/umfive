@@ -22,8 +22,14 @@ objects).
 32-bit and 64-bit PP, UM fields file, and UM dump datasets of any
 endian-ness can be read.
 
-2-d "slices" defined by a single lookup headers are always combined,
-where possible, into fields with 3-d or 4-d data.
+2-d "slices" defined by a single lookup header are always combined,
+where possible, into fields with:
+
+* **3-d data** (such as (time, latitude, longitude) dimensions)
+* **4-d data** (such as (time, height, latitude, longitude) or (time,
+  pseudolevel, latitude, longitude) dimensions)
+* **5-d data** (such as (time, height, pseudolevel, latitude,
+  longitude) dimensions)
 
 A simple example
 ----------------

@@ -91,7 +91,7 @@ def _parse_cf_extra(value):
             out["height"] = re.split(
                 _NUMBER_REGEX, token, flags=re.IGNORECASE
             )[1:4:2]
-        elif token.startswith("below_"):
+        elif token.startswith("below="):
             out["below"] = re.split(_NUMBER_REGEX, token, flags=re.IGNORECASE)[
                 1:4:2
             ]

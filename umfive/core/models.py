@@ -9,8 +9,6 @@ from ..constants import _header_names
 class FileTypeInfo:
     """File-type information.
 
-    **Initialisation**
-
     :Parameters:
 
         fmt: `str`
@@ -32,8 +30,6 @@ class FileTypeInfo:
 @dataclass
 class RecordInfo:
     """A lookup header record with associated information.
-
-    **Initialisation**
 
     :Parameters:
 
@@ -108,8 +104,6 @@ class RecordInfo:
 @dataclass(frozen=True)
 class StoreInfo:
     """Store of chunk information.
-
-    **Initialisation**
 
     :Parameters:
 

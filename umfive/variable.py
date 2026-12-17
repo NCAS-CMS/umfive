@@ -1,6 +1,4 @@
-from dataclasses import dataclass, field
 from math import prod
-from typing import Any, Callable
 
 import numpy as np
 from pyfive.indexing import OrthogonalIndexer, ZarrArrayStub
@@ -30,20 +28,19 @@ def _sorted_dict(d):
 
 
 class AstypeContext:
-    """Context manager to cast reads from a variable."""
+    """Context manager to cast reads from a variable.
+
+    :Parameters:
+
+        variable: `DataVariable`
+            The data variable instance.
+
+        dtype: data-type, optional
+            Typecode or data-type to which the array is cast.
+
+    """
 
     def __init__(self, variable, dtype):
-        """**Initialisation**
-
-        :Parameters:
-
-            variable: `DataVariable`
-                The data variable instance.
-
-            dtype: data-type, optional
-                Typecode or data-type to which the array is cast.
-
-        """
         self._variable = variable
         self._dtype = np.dtype(dtype)
 
@@ -56,8 +53,6 @@ class AstypeContext:
 
 class DataVariableID(ChunkReadMixin):
     """Small dataset-id-like object that backs `DataVariable` reads.
-
-    **Initialisation**
 
     :Parameters:
 
@@ -619,13 +614,13 @@ class DimensionScale(_Mixin):
     distinguished by the latter having no data array, as well as
     different value for the ``NAME`` attribute.
 
-    **Performance**
+    :Performance:
 
     A dimension coordinate variable's data array is derived from the
     lookup headers of the associated data variable, and so is always
     stored in memory.
 
-    **Interoperability**
+    :Interoperability:
 
     This class is registered as a virtual subclass of
     `pyfive.Dataset`, meaning that it implements the core abstract
@@ -633,8 +628,6 @@ class DimensionScale(_Mixin):
     layout. Therefore runtime type-checking using
     ``isinstance(dimension_scale_instance, pyfive.Dataset)`` will
     evaluate to `True`.
-
-    **Initialisation**
 
     :Parameters:
 
@@ -783,13 +776,13 @@ class Variable(_Mixin):
     represented by a `DimensionScale` instance, and a CF data variable
     must represented by a `DataVariable` instance.
 
-    **Performance**
+    :Performance:
 
     A metadata variable's data array is derived from the lookup
     headers of the associated data variable, and so is always stored
     in memory.
 
-    **Interoperability**
+    :Interoperability:
 
     This class is registered as a virtual subclass of
     `pyfive.Dataset`, meaning that it implements the core abstract
@@ -797,6 +790,26 @@ class Variable(_Mixin):
     layout. Therefore runtime type-checking using
     ``isinstance(variable_instance, pyfive.Dataset)`` will evaluate to
     `True`.
+
+    :Parameters:
+
+        name: `str` or `None`, optional
+            The variable name.
+
+        data: `np.ndarray` or `None`, optional
+            The data.
+
+        axiscode: `int` or `None`, optional
+            The integer PP axis code from which attributes are
+            derived, or `None` if there isn't one.
+
+        attrs: `dict` or `None`, optional
+            The variable attributes, which override any with the same
+            name set via *axiscode*.
+
+        DIMENSION_LIST: `tuple` or `None`, optional
+            The dimension names for the data, e.g. ``()``,
+            ``(('time',),)``, ``(('latitude',), ('longitude',))``
 
     """
 
@@ -808,29 +821,6 @@ class Variable(_Mixin):
         attrs: dict | None = None,
         DIMENSION_LIST: tuple | None = None,
     ):
-        """**Initialisation**
-
-        :Parameters:
-
-            name: `str` or `None`, optional
-                The variable name.
-
-            data: `np.ndarray` or `None`, optional
-                The data.
-
-            axiscode: `int` or `None`, optional
-                The integer PP axis code from which attributes are
-                derived, or `None` if there isn't one.
-
-            attrs: `dict` or `None`, optional
-                The variable attributes, which override any with the
-                same name set via *axiscode*.
-
-            DIMENSION_LIST: `tuple` or `None`, optional
-                The dimension names for the data, e.g. ``()``,
-                ``(('time',),)``, ``(('latitude',), ('longitude',))``
-
-        """
         self.name = name
         self._data = data
         self.shape = data.shape
@@ -865,7 +855,6 @@ class Variable(_Mixin):
         return self._data[key]
 
 
-@dataclass(repr=False)
 class DataVariable(_Mixin):
     """A CF data variable in the dataset.
 
@@ -874,7 +863,7 @@ class DataVariable(_Mixin):
     or more two-dimensional chunks, each of which is described by
     metadata stored in a lookup header.
 
-    **Performance**
+    :Performance:
 
     Accessing the data array is lazy. The data array in the file is
     accessed on demand, and then only for the part of the data array
@@ -882,7 +871,7 @@ class DataVariable(_Mixin):
     2-d slices stored for each lookup header (see `get_parallelism`
     and `set_parallelism` methods).
 
-    **Interoperability**
+    :Interoperability:
 
     This class is registered as a virtual subclass of
     `pyfive.Dataset`, meaning that it implements the core abstract
@@ -890,8 +879,6 @@ class DataVariable(_Mixin):
     layout. Therefore runtime type-checking using
     ``isinstance(data_variable_instance, pyfive.Dataset)`` will
     evaluate to `True`.
-
-    **Initialisation**
 
     :Parameters:
 
@@ -908,8 +895,9 @@ class DataVariable(_Mixin):
         dtype: data-type, optional
             The data type of the data array.
 
-        chunk_shape: `tuple` of `int`
+        chunk_shape: `tuple` of `int`, optional
             The shape of each data chunk, e.g. ``(1, 1, 110, 106)``.
+            Stored as the `chunks` property.
 
         data_loader: callable
             The function that retrieves parts of the data array from
@@ -932,38 +920,40 @@ class DataVariable(_Mixin):
             ('longitude',))``. This are stored as an attribute in the
             `attrs` dictionary.
 
-        _astype: `numpy.dtype` or `None`, optional
-
     """
 
-    name: str
-    attrs: dict[str, Any] = field(default_factory=dict)
-    shape: tuple[int, ...] = field(default_factory=tuple)
-    dtype: Any = None
-    chunk_shape: list[int, ...] | None = None
-    data_loader: Callable[[], Any] | None = None
-    data_loader_options: dict | None = None
-    file: Any = None
-    chunk_records: tuple = field(default_factory=tuple)
-    id: DataVariableID = field(init=False, repr=False)
-    DIMENSION_LIST: tuple[tuple, ...] | None = None
-    _astype: np.dtype | None = field(default=None, init=False, repr=False)
+    def __init__(
+        self,
+        name,
+        attrs=None,
+        shape=(),
+        dtype=None,
+        chunk_shape=None,
+        data_loader=None,
+        data_loader_options=None,
+        file=None,
+        chunk_records=(),
+        DIMENSION_LIST=None,
+    ):
+        self.name = name
+        self.attrs = {} if attrs is None else attrs
+        self.shape = shape
+        self.dtype = np.dtype(dtype) if dtype is not None else None
+        self._chunks = chunk_shape
 
-    def __post_init__(self):
-        if self.dtype is not None:
-            self.dtype = np.dtype(self.dtype)
-
-        if self.data_loader_options is None:
+        self.data_loader = data_loader
+        if data_loader_options is None:
             self.data_loader_options = {}
+        else:
+            self.data_loader_options = data_loader_options
 
+        self.file = file
+        self.parent = file
+        self.chunk_records = chunk_records
         self.id = DataVariableID(self)
+        self.DIMENSION_LIST = DIMENSION_LIST
+        self._astype = None
 
-        self.parent = self.file
-
-        self._chunks = self.chunk_shape
-        del self.chunk_shape
-
-        DIMENSION_LIST = self.DIMENSION_LIST
         if DIMENSION_LIST is None and not self.shape:
             DIMENSION_LIST = ()
 

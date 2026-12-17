@@ -17,7 +17,7 @@ variables (`umfive.Variable` objects).
 32-bit and 64-bit PP, UM fields file, and UM dump datasets of any
 endian-ness can be read.
 
-2-d "slices" defined by a single lookup headers are always combined,
+2-d "slices" defined by a single lookup header are always combined,
 where possible, into fields with:
 
 - **3-d data** (such as (time, latitude, longitude) dimensions)

@@ -12,10 +12,12 @@ import umfive
         ("fieldsfile", ".ff"),
         ("test", ".pp"),
         ("extra_data", ".pp"),
+        ("hybrid_height", ".pp"),
+        ("pseudolevels", ".pp"),
+        ("run_length_encoded", ".pp"),
+        ("test", ".pp"),
         ("umfile", ".pp"),
         ("wgdos_packed", ".pp"),
-        ("hybrid_height", ".pp"),
-        ("run_length_encoded", ".pp"),
     ],
 )
 def test_file(dataset, suffix):

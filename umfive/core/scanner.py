@@ -8,7 +8,7 @@ from .models import RecordInfo
 def _read_flh_word(reader, word_index, word_size, byte_order):
     """Read a fixed length header (FLH) word.
 
-    :Parameter:
+    :Parameters:
 
         reader: `ByteReader`
             The file reader.
@@ -48,7 +48,7 @@ def _read_fortran_record_len(reader, pos, word_size, byte_order):
     data record. For instance, the BCW for a 32-bit header containing
     64 words is 256 (=64*4).
 
-    :Parameter:
+    :Parameters:
 
         reader: `ByteReader`
             The file reader.
@@ -89,7 +89,7 @@ def _skip_fortran_record(reader, pos, word_size, byte_order):
     a header record then the next record is a data record, and vice
     versa.
 
-    :Parameter:
+    :Parameters:
 
         reader: `ByteReader`
             The file reader.
@@ -132,7 +132,7 @@ def _skip_fortran_record(reader, pos, word_size, byte_order):
 def scan_pp_headers(reader, file_type):
     """Read all records from a PP file.
 
-    :Parameter:
+    :Parameters:
 
         reader: `ByteReader`
             The file reader.
@@ -217,7 +217,7 @@ def scan_pp_headers(reader, file_type):
 def scan_ff_headers(reader, file_type):
     """Read all records from a fields file.
 
-    :Parameter:
+    :Parameters:
 
         reader: `ByteReader`
             The file reader.

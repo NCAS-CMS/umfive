@@ -39,6 +39,9 @@ def test_DataVariable_attributes():
     assert v.shape == (3, 5, 110, 106)
     assert v.dtype == np.float32
     assert v.chunks == (1, 1, 110, 106)
+    # The 'chunk_shape' initialisation argument is not an attribute
+    assert not hasattr(v, "chunk_shape")
+    assert not hasattr(umfive.DataVariable, "chunk_shape")
     assert v.data_loader_options == {
         "thread_count": 0,
         "cat_range_allowed": False,

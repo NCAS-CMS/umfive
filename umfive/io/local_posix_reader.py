@@ -12,8 +12,6 @@ from .mock_filesystem import MockFilesystem
 class LocalPosixReader(ByteReader):
     """POSIX file reader using pread-style absolute reads.
 
-    **Initialisation**
-
     :Parameters:
 
        path: string-like

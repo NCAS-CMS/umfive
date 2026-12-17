@@ -3,8 +3,6 @@ class MockFilesystem:
 
     Used to store `fsspec.filesystem`-like attributes.
 
-    **Initialisation**
-
     :Parameters:
 
         kwargs:

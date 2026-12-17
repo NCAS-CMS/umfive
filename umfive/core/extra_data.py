@@ -59,18 +59,16 @@ def read_extra_data(
 class ExtraDataUnpacker:
     """Extra data unpacker.
 
-    **Initialisation**
+    :Parameters:
 
-     :Parameters:
+        raw_extra_data: `bytes`
+            The raw bytes of the packed extra data.
 
-         raw_extra_data: `bytes`
-             The raw bytes of the packed extra data.
+        word_size: `int`
+            The word size (``4`` or ``8``).
 
-         word_size: `int`
-             The word size (``4`` or ``8``).
-
-         byte_order: `str`
-             The word byte order (``'little'`` or ``'big'``).
+        byte_order: `str`
+            The word byte order (``'little'`` or ``'big'``).
 
     """
 
