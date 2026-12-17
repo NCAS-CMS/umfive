@@ -9,7 +9,7 @@ import umfive
 @pytest.mark.parametrize(
     "dataset, suffix",
     [
-        ("cl_umfile", ""),
+        ("fieldsfile", ".ff"),
         ("test", ".pp"),
         ("extra_data", ".pp"),
         ("umfile", ".pp"),

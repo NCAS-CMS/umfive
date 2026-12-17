@@ -4,206 +4,37 @@ import umfive
 
 
 def test_File_get_set_parallelsm():
-    f = umfive.File("tests/data/cl_umfile")
+    f = umfive.File("tests/data/fieldsfile.ff")
     assert (
-        f.set_parallelism(max_thread_count=100, cat_range_allowed=False)
-        is None
+        f.set_parallelism(max_thread_count=24, cat_range_allowed=False) is None
     )
     assert f.get_parallelism() == {
         "UM_m01s00i001_vn405": {
-            "thread_count": 12,
+            "thread_count": 2,
             "cat_range_allowed": False,
         },
         "UM_m01s00i002_vn405_true_latitude_longitude": {
-            "thread_count": 100,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s00i003_vn405_true_latitude_longitude": {
-            "thread_count": 100,
+            "thread_count": 22,
             "cat_range_allowed": False,
         },
         "UM_m01s00i010_vn405": {
-            "thread_count": 100,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s00i023_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s00i031_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s00i032_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s00i033_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i201_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i207_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i208_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i209_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i210_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i211_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s01i235_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i201_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i205_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i206_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i207_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i208_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s02i260_vn405": {
-            "thread_count": 100,
+            "thread_count": 22,
             "cat_range_allowed": False,
         },
         "UM_m01s03i217_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s03i223_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s03i234_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s03i236_vn405": {
-            "thread_count": 12,
+            "thread_count": 2,
             "cat_range_allowed": False,
         },
         "UM_m01s03i238_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s03i337_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s04i203_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s04i204_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s05i201_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s05i202_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s05i214_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s05i215_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i023_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i202_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i223_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i225_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i229_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i230_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i231_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i234_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i235_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i392_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i394_vn405": {
-            "thread_count": 12,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s08i432_vn405": {
-            "thread_count": 48,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s09i217_vn405": {
-            "thread_count": 12,
+            "thread_count": 8,
             "cat_range_allowed": False,
         },
         "UM_m01s15i201_vn405": {
-            "thread_count": 100,
-            "cat_range_allowed": False,
-        },
-        "UM_m01s15i202_vn405": {
-            "thread_count": 100,
+            "thread_count": 24,
             "cat_range_allowed": False,
         },
         "UM_m01s16i203_vn405": {
-            "thread_count": 100,
+            "thread_count": 24,
             "cat_range_allowed": False,
         },
     }
@@ -243,7 +74,7 @@ def test_File__str__():
 
 
 def test_File_consolidated_metadata():
-    f = umfive.File("tests/data/cl_umfile")
+    f = umfive.File("tests/data/fieldsfile.ff")
     assert f.consolidated_metadata
 
     f = umfive.File("tests/data/wgdos_packed.pp")
