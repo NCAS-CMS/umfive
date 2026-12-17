@@ -5,7 +5,7 @@ Version 0.6.0
 
 * Better support for pseudolevels
   (https://github.com/NCAS-CMS/umfive/issues/71)
-* Replace `cl_umfile` with a smaller test file
+* Replace ``cl_umfile`` with a smaller test file
   (https://github.com/NCAS-CMS/umfive/issues/69)
 
 Version 0.5.0
