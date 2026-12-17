@@ -1,4 +1,12 @@
-To generate the dump outputs:
+The synthetic fieldsfile.ff covers seven variable shapes with two times,
+two horizontal grids (3 x 4 and 2 x 4), and either no vertical axis or
+1, 4, 11 or 15 levels. Its vertical lookup words were copied from
+cl_umfile and are stored in fieldsfile_vertical_lookup.csv. The times,
+horizontal grids and field data are synthetic. Tests read fieldsfile.ff
+directly.
 
-$ cd ../..
-$ python generate_dump_outputs.py
+To regenerate the synthetic file and all dump outputs, run from the
+repository root. The original cl_umfile is not needed:
+
+$ python generate_synthetic_files.py
+$ cd ../../; python generate_dump_outputs.py

@@ -1,12 +1,12 @@
-"""Generate the dump outputs in tests/data."""
+"""Generate the dump outputs from test files."""
 
 import umfive
 
 directory = "tests/data"
 
 dataset_suffix = {
-    "below_radiation_wavelength": ".pp",
-    "cl_umfile": "",
+    "fieldsfile": ".ff",
+    "test": ".pp",
     "extra_data": ".pp",
     "hybrid_height": ".pp",
     "pseudolevels": ".pp",

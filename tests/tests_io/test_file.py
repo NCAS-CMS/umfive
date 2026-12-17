@@ -9,8 +9,8 @@ import umfive
 @pytest.mark.parametrize(
     "dataset, suffix",
     [
-        ("below_radiation_wavelength", ".pp"),
-        ("cl_umfile", ""),
+        ("fieldsfile", ".ff"),
+        ("test", ".pp"),
         ("extra_data", ".pp"),
         ("hybrid_height", ".pp"),
         ("pseudolevels", ".pp"),
