@@ -3,20 +3,8 @@ Version 0.6.0
 
 **not yet released**
 
-* Pseudolevels now have their own dimension, so that variables with
-  both vertical levels and pseudolevels have 5-d data (time, vertical,
-  pseudolevel, Y, X), with a chunk shape of (1, 1, 1, Y, X). A
-  pseudolevel dimension is always created if there are any
-  pseudolevels, even if there is only one. Pseudolevels on a single,
-  unspecified level have no vertical dimension.
-* Data variables whose lookup headers do not fill their time, vertical
-  and pseudolevel grid are now skipped, with a warning, rather than
-  being padded with NaNs
-* Parse ``below=`` (rather than ``below_``) in the STASH-to-CF table,
-  and create a scalar ``radiation_wavelength`` auxiliary coordinate
-  for surface radiation fluxes, such as STASH codes 1203 and 1204
-* Remove the unintended ``chunk_shape`` attribute of
-  `umfive.DataVariable` (use ``chunks``)
+* Better support for pseudolevels
+  (https://github.com/NCAS-CMS/umfive/issues/71)
 
 Version 0.5.0
 -------------
