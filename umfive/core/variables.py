@@ -508,7 +508,7 @@ def build_data_variable_index(records, reader, parallelism):
             LBVC = first.int_hdr[INDEX_LBVC]
 
             # Reverse air_pressure axis
-            reverse = LBVC == 8
+            reverse = bool(LBVC == 8)
 
             has_p_axis = any(_p_key(r) for r in recs_split)
             has_z_axis = can_have_multiple_levels(first)
